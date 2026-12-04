@@ -1678,6 +1678,30 @@ ReflowInput::InitAbsoluteConstraints(nsPresContext* aPresContext,
     }
   }
 
+  if (wm.IsOrthogonalTo(cbwm)) {
+    if (!bStartIsAuto && !bEndIsAuto) {
+      computeSizeFlags =
+        ComputeSizeFlags(computeSizeFlags |
+                         ComputeSizeFlags::eStretchInlineToCBSize);
+    }
+    if (!iStartIsAuto && !iEndIsAuto) {
+      computeSizeFlags =
+        ComputeSizeFlags(computeSizeFlags |
+                         ComputeSizeFlags::eStretchBlockToCBSize);
+    }
+  } else {
+    if (!iStartIsAuto && !iEndIsAuto) {
+      computeSizeFlags =
+        ComputeSizeFlags(computeSizeFlags |
+                         ComputeSizeFlags::eStretchInlineToCBSize);
+    }
+    if (!bStartIsAuto && !bEndIsAuto) {
+      computeSizeFlags =
+        ComputeSizeFlags(computeSizeFlags |
+                         ComputeSizeFlags::eStretchBlockToCBSize);
+    }
+  }
+
   LogicalSize computedSize(wm);
   {
     AutoMaybeDisableFontInflation an(mFrame);
